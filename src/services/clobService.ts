@@ -10,6 +10,7 @@ import {
 } from "@polymarket/clob-client";
 import { IPlacedOrderResponse } from "@/types/index";
 import { SignatureType } from "@polymarket/order-utils";
+import { loadBuilderConfig } from "@/services/builderConfig";
 
 class ClobService {
   private clobClient: ClobClient | null = null;
@@ -40,13 +41,17 @@ class ClobService {
     // - signer: your EOA (MetaMask private key)
     // - signatureType: POLY_PROXY so the client will sign proxy-style orders
     // - funder: your POLY proxy wallet address (where USDC must be)
+    const builderConfig = loadBuilderConfig();
     this.clobClient = new ClobClient(
       this.clobRpcUrl,
       this.chainId,
       signer,
       creds,
       SignatureType.POLY_PROXY,
-      this.proxyWalletAddress
+      this.proxyWalletAddress,
+      undefined,
+      undefined,
+      builderConfig
     );
 
     return this.clobClient;
